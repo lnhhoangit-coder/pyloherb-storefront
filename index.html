@@ -66,6 +66,51 @@ body:has(dialog[open]){overflow:hidden}dialog{border:0;padding:0 26px 30px;width
 .scene:not(.live) .caption{opacity:0;transition:opacity .16s ease-out}
 @media(min-width:701px){.scene:nth-child(3)>img{object-position:60% 4%;transform-origin:60% top}}
 @media(prefers-reduced-motion:reduce){.scene:not(.live) .caption{transition:none}}
+
+/* PyLoHerb services */
+.services{--pad:5.22%;--gap:clamp(16px,1.35vw,28px);background:#121212;color:#fff;padding-top:clamp(38px,3.25vw,72px);scroll-margin-top:84px}
+.benefit-carousel{container-type:inline-size;position:relative;margin-inline:var(--pad);padding-bottom:clamp(40px,3.4vw,72px);--columns:3;--card:calc((100% - (var(--columns) - 1)*var(--gap))/var(--columns))}
+.benefit-rail{display:grid;grid-auto-flow:column;grid-auto-columns:var(--card);gap:var(--gap);overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;overscroll-behavior-inline:contain}
+.benefit{min-width:0;display:block;scroll-snap-align:start;color:white}
+.benefit:hover,.service-item:hover{color:white}
+.benefit:focus-visible,.service-item:focus-visible{outline:2px solid #ffa37d;outline-offset:-2px}
+.poster{position:relative;overflow:hidden;isolation:isolate;aspect-ratio:1.91;border-radius:clamp(14px,1.35vw,28px);container-type:inline-size;background:#211c20;color:white}
+.poster>img{position:absolute;height:100%;width:100%;object-fit:cover;inset:0;transition:transform .55s ease;z-index:-2}
+.poster:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0e0c10 1%,#110d10eb 25%,#110d1040 75%,transparent);z-index:-1}
+.poster.member>img{object-position:50% 44%}
+.poster.story>img{object-position:60% 38%}
+.ad-copy{position:absolute;left:6%;top:0;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:3cqw}
+.ad-copy strong,.mobile-shop strong{font:1000 4.8cqw/1 Nunito,Arial,sans-serif;letter-spacing:-.3cqw}
+.ad-copy b{font:1000 6.25cqw/1.06 Nunito,Arial,sans-serif;letter-spacing:-.18cqw}
+.ad-copy em,.mobile-shop em{font-style:normal;background:#ffb18c;color:#32190f;border-radius:99px;padding:1.1cqw 3cqw;font-weight:700;font-size:2.65cqw}
+.poster.online{background:#f6e8d6;color:#352114}
+.poster.online>img{width:52%;left:auto;object-position:65% center;clip-path:polygon(0 14%,100% 4%,100% 100%,0 88%)}
+.poster.online:after,.poster.gifts:after,.poster.ocop:after{display:none}
+.mobile-shop{display:grid;justify-items:center;align-content:center;gap:1.1cqw;position:absolute;top:14%;left:42%;width:19%;height:73%;padding:1cqw;background:#fff;border:.65cqw solid #211b19;border-radius:2.8cqw;transform:rotate(5deg);box-shadow:0 2cqw 3cqw #3f1d193d}
+.mobile-shop strong{font-size:2.3cqw;letter-spacing:-.14cqw;color:#bf542c}
+.mobile-shop img{height:18cqw;border-radius:1cqw;object-position:60% center}.mobile-shop i{width:88%;height:.65cqw;background:#d1c6be}.mobile-shop i+i{width:59%}.mobile-shop em{font-size:1.4cqw;padding:.5cqw 2cqw}
+.online em,.gifts em,.ocop em{background:#a64622;color:white}
+.poster.gifts,.poster.ocop{background:#fff4e7;color:#6f3418}
+.poster.gifts>img,.poster.ocop>img{width:59%;left:auto;object-position:100% center;mask-image:linear-gradient(to right,transparent,#000 18%)}
+.gifts .ad-copy b{font-size:5.45cqw}
+.benefit-copy{padding:clamp(16px,1.33vw,26px) 4.65% 0}
+.benefit-copy h3{font:800 clamp(20px,1.57vw,34px)/1.17 Nunito,Arial,sans-serif;letter-spacing:-.03em;transition:color .25s}
+.benefit-copy p{margin-top:clamp(9px,.72vw,16px);font-size:clamp(14px,.93vw,20px);line-height:1.7;color:#fafafa}
+.benefit-carousel>button{position:absolute;display:grid;place-items:center;top:calc((100cqw - (var(--columns) - 1)*var(--gap))/var(--columns) / 1.91 - 3px);transform:translateY(-100%);width:clamp(36px,3vw,58px);aspect-ratio:1;border-radius:50%;background:#10101070;color:white;transition:background .2s}
+.benefit-carousel .benefit-next{right:0}.benefit-carousel .benefit-prev{left:0}
+.benefit-carousel button:disabled{opacity:.42;cursor:default;background:#6666}.benefit-carousel button:enabled:hover{background:#151515dc}
+.service-border{border-block:1px solid #555}
+.service-row{display:grid;grid-template-columns:repeat(4,1fr);gap:2.6vw;margin:0 6.7%;padding:clamp(18px,1vw,24px) 0}
+.service-item{display:flex;align-items:center;gap:clamp(11px,.9vw,20px)}
+.service-item i{flex:0 0 clamp(52px,4.7vw,95px);aspect-ratio:1;border:1px solid #ac735b;display:grid;place-items:center;border-radius:2px;color:#ef9d75;transition:background .3s}
+.service-item svg{width:62%;height:auto;stroke-width:1.5}.service-item h3{font-size:clamp(14px,1.04vw,22px);line-height:1.3;color:#ffab84;font-weight:600}.service-item p{margin-top:5px;font-size:clamp(12px,.88vw,18px);line-height:1.4}
+
+@media(hover:hover){.benefit:hover .poster>img{transform:scale(1.045)}.benefit:hover h3{color:#ffb18c}.service-item:hover i{background:#432b21}}
+@media(max-width:1200px){.service-row{grid-template-columns:1fr 1fr;gap:22px 4vw;margin-inline:8%}.service-item i{flex-basis:62px}}
+@media(max-width:980px){.benefit-carousel{--columns:2}.services{scroll-margin-top:64px}}
+@media(max-width:660px){.services{padding-top:27px;scroll-margin-top:56px}.benefit-carousel{--columns:1;padding-bottom:28px}.benefit-copy{padding:16px 3% 0}.benefit-copy p{font-size:13px;line-height:1.65}.service-row{gap:22px 14px;margin:0 6%}.service-item{flex-direction:column;align-items:flex-start;gap:9px}.service-item i{width:46px;flex-basis:46px}.service-item h3{font-size:13px}.service-item p{font-size:12px}.service-item:last-child p{padding-right:12px}}
+
+
 </style></head><body>
 <div class="top"><a href="https://pyloherb.com/hanh-trinh-pyloherb">Khám phá hành trình của <b><u>PyLoHerb</u></b></a><a href="https://pyloherb.com/dang-ky">ĐĂNG KÝ THÀNH VIÊN</a><a href="https://pyloherb.com/dang-nhap">TÀI KHOẢN</a></div>
 <header id="head"><button id="menu" class="mobile" aria-label="Mở danh mục" data-icon="menu"></button><a class="logo" href="#home" aria-label="Trang chủ PyLoHerb">PyLoHerb</a><nav id="nav"></nav>
@@ -75,8 +120,55 @@ body:has(dialog[open]){overflow:hidden}dialog{border:0;padding:0 26px 30px;width
 <section id="mega" hidden></section></header>
 <div class="perks"><a href="#collections/qua-tang-doanh-nghiep">Quà tặng dành cho doanh nghiệp</a><a href="#collections/dac-san-mang-den">Khám phá đặc sản Măng Đen</a><a href="#collections/qua-tet">Bộ sưu tập quà Tết 2027</a></div>
 <main id="main"></main>
-<footer><div class="join"><h2>Trở thành thành viên PyLoHerb</h2><a class="pill" href="https://pyloherb.com/dang-ky">Đăng Ký Ngay</a></div>
-<div class="links"><a href="https://pyloherb.com/dang-nhap">TÀI KHOẢN</a><a href="https://pyloherb.com/lien-he">LIÊN HỆ</a><a href="#collections/all">TẤT CẢ SẢN PHẨM</a><a href="https://www.facebook.com/PyLoHerb">Facebook</a><a href="https://www.tiktok.com/@pyloherbmangden">TikTok</a><a href="https://www.youtube.com/@PyLoHerbShopMore">YouTube</a></div>
+<section id="dich-vu" class="services" aria-label="Tiện ích và dịch vụ PyLoHerb">
+ <div class="benefit-carousel" role="region" aria-label="Khám phá PyLoHerb" aria-roledescription="Băng chuyền">
+  <div class="benefit-rail" id="benefitRail">
+   <a class="benefit" href="https://pyloherb.com/dang-ky">
+    <div class="poster member" aria-hidden="true"><img loading="lazy" src="pylo38.jpg" alt=""><div class="ad-copy"><strong>PyLoHerb</strong><b>Thành viên<br>PyLoHerb</b><em>Đăng ký ngay</em></div></div>
+    <div class="benefit-copy"><h3>Thành viên PyLoHerb</h3><p>Đăng ký tài khoản trên website PyLoHerb. Nếu đã là thành viên, bạn có thể đăng nhập ở mục Tài khoản.</p></div>
+   </a>
+   <a class="benefit" href="https://zalo.me/0903753645" target="_blank" rel="noopener">
+    <div class="poster online" aria-hidden="true"><img loading="lazy" src="pylo33.jpg" alt=""><div class="mobile-shop"><strong>PyLoHerb</strong><img loading="lazy" src="pylo35.jpg" alt=""><i></i><i></i><em>Đặt hàng</em></div><div class="ad-copy"><strong>PyLoHerb</strong><b>Đặt hàng<br>qua Zalo</b><em>Nhắn tin ngay</em></div></div>
+    <div class="benefit-copy"><h3>Đặt hàng qua Zalo</h3><p>Gửi tên sản phẩm và số lượng bạn cần. Đội ngũ PyLoHerb sẽ tư vấn, báo giá và xác nhận đơn hàng cùng bạn.</p></div>
+   </a>
+   <a class="benefit" href="#collections/qua-tang-doanh-nghiep">
+    <div class="poster gifts" aria-hidden="true"><img loading="lazy" src="https://pyloherb.com/uploads/optimized/w1350/q90/88f87fc55f1830f095b65de5d6ce0913.webp" alt=""><div class="ad-copy"><strong>PyLoHerb</strong><b>Quà tặng<br>doanh nghiệp</b><em>Chọn hộp quà</em></div></div>
+    <div class="benefit-copy"><h3>Quà tặng doanh nghiệp</h3><p>Chọn hộp quà kết hợp trà, mật ong và đặc sản Măng Đen để gửi lời cảm ơn đến khách hàng, đồng nghiệp và đối tác.</p></div>
+   </a>
+   <a class="benefit" href="#collections/qua-tang-ocop">
+    <div class="poster ocop" aria-hidden="true"><img loading="lazy" src="https://pyloherb.com/uploads/optimized/w1350/q90/d681a7cc59760c1e7337ed9dad766d36.webp" alt=""><div class="ad-copy"><strong>PyLoHerb</strong><b>Quà tặng<br>OCOP</b><em>Xem bộ sưu tập</em></div></div>
+    <div class="benefit-copy"><h3>Quà tặng OCOP</h3><p>Khám phá những món quà mang hương vị vùng cao, từ trà thảo mộc đến các loại mật ong và hạt rang.</p></div>
+   </a>
+   <a class="benefit" href="https://pyloherb.com/hanh-trinh-pyloherb">
+    <div class="poster story" aria-hidden="true"><img loading="lazy" src="pylo37.jpg" alt=""><div class="ad-copy"><strong>PyLoHerb</strong><b>Từ vùng đất<br>Măng Đen</b><em>Xem hành trình</em></div></div>
+    <div class="benefit-copy"><h3>Hành trình PyLoHerb</h3><p>Gặp gỡ những người trồng và thu hái dược liệu, tìm hiểu cách PyLoHerb đưa sản vật Măng Đen đến tay bạn.</p></div>
+   </a>
+  </div>
+  <button type="button" class="benefit-prev" aria-label="Dịch vụ trước" aria-controls="benefitRail"><svg viewBox="0 0 24 24"><path d="m16 3-9 9 9 9"/></svg></button>
+  <button type="button" class="benefit-next" aria-label="Dịch vụ tiếp theo" aria-controls="benefitRail"><svg viewBox="0 0 24 24"><path d="m8 3 9 9-9 9"/></svg></button>
+ </div>
+ <div class="service-border"><div class="service-row">
+  <a href="https://pyloherb.com/" class="service-item">
+   <i><svg viewBox="0 0 48 48"><path d="M6 35H3V12h26v23H16M29 19h9l7 9v7h-4m-9 0h-3m4-13v6h11"/><circle cx="11" cy="35" r="4.6"/><circle cx="36.5" cy="35" r="4.6"/></svg></i>
+   <div><h3>Miễn phí vận chuyển</h3><p>Áp dụng cho đơn hàng từ 1.000.000₫.</p></div>
+  </a>
+  <a href="https://pyloherb.com/lien-he" class="service-item">
+   <i><svg viewBox="0 0 48 48"><path d="m15 31-4 13 7-3 4 5 3-12m8-3 4 13-7-3-3 5-3-12M24 3l5 3 6 1 2 6 3 5-3 6-2 6-6 1-5 3-5-3-6-1-2-6-3-6 3-5 2-6 6-1Z"/><circle cx="24" cy="18.5" r="10"/><path d="m19 18 4 4 6-7"/></svg></i>
+   <div><h3>Chính sách bảo hành</h3><p>Áp dụng cho tất cả sản phẩm PyLoHerb.</p></div>
+  </a>
+  <a href="https://zalo.me/0903753645" class="service-item" target="_blank" rel="noopener">
+   <i><svg viewBox="0 0 48 48"><path d="M6 28v-6a18 18 0 0 1 36 0v8q0 12-15 12M6 20h6a2 2 0 0 1 2 2v11H9q-5 0-5-6v-3q0-4 2-4Zm36 0h-6a2 2 0 0 0-2 2v11h5q5 0 5-6v-3q0-4-2-4Z"/><rect x="20" y="40" width="8" height="4" rx="2"/></svg></i>
+   <div><h3>Hỗ trợ tư vấn</h3><p>Từ 6h đến 22h mỗi ngày, kể cả Chủ nhật.</p></div>
+  </a>
+  <a href="tel:0903753645" class="service-item">
+   <i><svg viewBox="0 0 48 48"><path d="M10 5h7l4 11-6 5q4 8 12 12l5-6 11 4v7c0 4-4 6-8 5C19 39 9 29 5 13 4 9 6 5 10 5ZM28 6a15 15 0 0 1 14 14M28 12a9 9 0 0 1 8 8"/></svg></i>
+   <div><h3>Đặt hàng nhanh</h3><p>Gọi 0903 75 36 45 để đặt hàng trực tiếp.</p></div>
+  </a>
+ </div></div>
+</section>
+
+<footer>
+<div class="links"><a href="https://pyloherb.com/dang-nhap">TÀI KHOẢN</a><a href="#dich-vu">DỊCH VỤ</a><a href="https://pyloherb.com/lien-he">LIÊN HỆ</a><a href="#collections/all">TẤT CẢ SẢN PHẨM</a><a href="https://www.facebook.com/PyLoHerb">Facebook</a><a href="https://www.tiktok.com/@pyloherbmangden">TikTok</a><a href="https://www.youtube.com/@PyLoHerbShopMore">YouTube</a></div>
 <div class="footgrid"><div><h3>Về PyLoHerb</h3><a href="https://pyloherb.com/gioi-thieu">Giới thiệu</a><a href="https://pyloherb.com/hanh-trinh-pyloherb">Hành trình PyLoHerb</a><a href="https://pyloherb.com/tin-tuc">Tin tức</a><a href="https://pyloherb.com/tuyen-dung">Tuyển dụng</a></div>
 <div><h3>Hỗ Trợ</h3><a href="https://pyloherb.com/lien-he">Liên hệ</a><a href="https://pyloherb.com/password/reset">Quên mật khẩu</a><a href="https://pyloherb.com/quy-trinh-giai-quyet-khieu-nai">Giải quyết khiếu nại</a><a href="https://pyloherb.com/chinh-sach-bao-mat">Chính sách bảo mật</a><a href="https://pyloherb.com/dieu-khoan-su-dung">Điều khoản sử dụng</a></div>
 <div><h3>Khám Phá</h3><a href="#collections/qua-tang-ocop">Quà tặng OCOP</a><a href="#collections/qua-tet">Quà Tết</a><a href="#collections/combo-healing">Combo Healing</a><a href="https://pyloherb.com/hop-tac-kinh-doanh">Hợp tác kinh doanh</a></div><div><h3>Nhận Thông Tin Ưu Đãi</h3><p>Theo dõi PyLoHerb để cập nhật sản phẩm và chương trình ưu đãi mới.</p><a class="follow" href="https://zalo.me/0903753645">Liên hệ qua Zalo ↗</a><a href="mailto:info@pyloherb.com">info@pyloherb.com</a></div></div>
@@ -261,7 +353,46 @@ function search(){
 function quantity(id,n){return `<div class="qty"><button aria-label="Giảm" data-minus="${id}">−</button><b>${n}</b><button aria-label="Tăng" data-plus="${id}">+</button></div>`}
 function cartView(){let items=products.filter(p=>cart[p.id]>0);panel('Giỏ hàng',items.length?items.map(p=>`<div class="row">${pic(p.image)}<span><a href="${url(p)}">${esc(p.name)}</a><br>${money(p.price)}</span>${quantity(p.id,cart[p.id])}</div>`).join('')+`<div class="total">Tạm tính　${money(items.reduce((s,p)=>s+p.price*cart[p.id],0))}</div><p>Giỏ hàng lưu trên thiết bị này. Liên hệ PyLoHerb để xác nhận giá và đặt hàng.</p><a class="pill" href="https://zalo.me/0903753645" target="_blank" rel="noopener">Liên hệ qua Zalo ↗</a>`:'Giỏ hàng đang trống.<a class="pill" href="#collections/all">Khám phá sản phẩm</a>')}
 function product(p){qty=1;$('main').innerHTML=`<section class="catalog">${crumb(p.cat)}<div class="detail">${pic(p.image,p.name)}<div><a href="#collections/${p.groups[0]}">${esc(p.cat)}</a><h1>${esc(p.name)}</h1><h3>${money(p.price)}</h3>${quantity('qty',1)}<button class="pill" data-add="${p.id}" data-detail="1">Thêm vào giỏ</button><p><a href="${esc(p.url)}" target="_blank" rel="noopener">Xem thông tin và đặt mua tại PyLoHerb ↗</a></p></div></div><div class="title"><h2>Có Thể Bạn Sẽ Thích</h2>${all}</div>${rail([...new Set([...group(p.groups[0]),...products])].filter(x=>x!==p).slice(0,10).map(card).join(''))}</section>`}
-function route(){hide();$('drawer').close();$('language').open=false;let [path,s]=location.hash.slice(1).split('?'),[type,id]=path.split('/');key=keys.includes(id)?id:'all';query=new URLSearchParams(s).get('q')||'';limit=24;sort='';price=Number(new URLSearchParams(s).get('price'))||0;let p=products.find(x=>url(x)==='#'+path);if(type==='collections'||type==='catalog')catalog();else if(p)product(p);else home();document.title=($('main').querySelector('h1')?.textContent||'Tinh Túy Bản Địa').replace(/ PyLoHerb$/,'')+' | PyLoHerb';init();setupMotion();window.scrollTo(0,0);if(type==='collections'&&s)document.querySelector('.bar').scrollIntoView()}
+function setupBenefits(){
+ const rail=$('benefitRail'),prev=document.querySelector('.benefit-prev'),next=document.querySelector('.benefit-next');
+ function update(){
+  prev.disabled=rail.scrollLeft<=2;
+  next.disabled=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-2;
+ }
+ function step(dir){
+  const stride=rail.children[1].offsetLeft-rail.children[0].offsetLeft;
+  rail.scrollBy({left:stride*dir,behavior:reduce.matches?'instant':'smooth'});
+ }
+ prev.onclick=()=>step(-1);
+ next.onclick=()=>step(1);
+ rail.addEventListener('scroll',update,{passive:true});
+ new ResizeObserver(update).observe(rail);
+ const appear=new IntersectionObserver(entries=>{
+  for(const entry of entries){
+   if(!entry.isIntersecting)continue;
+   const item=entry.target;
+   appear.unobserve(item);
+   if(reduce.matches)continue;
+   const position=Array.from(item.parentElement.children).indexOf(item);
+   item.animate([{opacity:0,translate:'0 18px'},{opacity:1,translate:'0 0'}],{duration:460,delay:Math.min(2,position)*65,fill:'backwards',easing:'ease-out'});
+  }
+ },{threshold:.06});
+ document.querySelectorAll('.benefit,.service-item').forEach(el=>appear.observe(el));
+ update()
+}
+setupBenefits();
+if(location.hash==='#dich-vu'){
+ const pending=new AbortController();
+ for(const event of ['wheel','touchstart','pointerdown','keydown']){
+  window.addEventListener(event,()=>pending.abort(),{once:true,passive:true,signal:pending.signal});
+ }
+ document.fonts.ready.then(()=>{
+  if(!pending.signal.aborted&&location.hash==='#dich-vu')$('dich-vu').scrollIntoView();
+  pending.abort();
+ });
+}
+
+function route(){hide();$('drawer').close();$('language').open=false;let [path,s]=location.hash.slice(1).split('?'),[type,id]=path.split('/');key=keys.includes(id)?id:'all';query=new URLSearchParams(s).get('q')||'';limit=24;sort='';price=Number(new URLSearchParams(s).get('price'))||0;let p=products.find(x=>url(x)==='#'+path);if(type==='collections'||type==='catalog')catalog();else if(p)product(p);else home();document.title=($('main').querySelector('h1')?.textContent||'Tinh Túy Bản Địa').replace(/ PyLoHerb$/,'')+' | PyLoHerb';init();setupMotion();if(type==='dich-vu')$('dich-vu').scrollIntoView();else window.scrollTo(0,0);if(type==='collections'&&s)document.querySelector('.bar').scrollIntoView()}
 function go(h){if(location.hash===h)route();else location.hash=h}
 window.addEventListener('hashchange',route);
 window.onscroll=()=>{$('up').hidden=scrollY<400};
