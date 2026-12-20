@@ -124,29 +124,45 @@ body:has(dialog[open]){overflow:hidden}dialog{border:0;padding:0 26px 30px;width
 
 @media(min-width:1151px){header .seal{margin-left:auto;margin-right:-8px}header .seal+#search{margin-left:0}}
 </style><style>/* PyLoHerb account */
-.auth-dialog{position:fixed;inset:0;margin:auto;height:fit-content;border:0;padding:0;border-radius:18px;width:min(440px,calc(100% - 28px));max-height:90dvh;overflow:auto;background:#fff;color:#252522;box-shadow:0 20px 70px #0004;font-family:inherit}
-.auth-dialog::backdrop{background:#17130e88;backdrop-filter:blur(3px)}
-.auth-inner{padding:28px 26px 24px}
-.auth-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
-.auth-head h2{font-size:24px;margin:0;color:#252522}
-.auth-close{border:0;background:#f3ede5;border-radius:50%;width:34px;height:34px;font-size:23px;cursor:pointer}
-.auth-intro{font-size:14px;color:#6c6259;margin:0 0 22px}
-.auth-options{display:grid;gap:10px}
-.auth-option{position:relative;display:flex;align-items:center;justify-content:center;min-height:46px;border:1px solid #ded9d2;background:#fff;border-radius:8px;color:#252522;font:inherit;font-size:15px;cursor:pointer;width:100%}
-.auth-option:hover{background:#f9f2e9;border-color:#d58764}
-.auth-option svg{position:absolute;left:14px;width:20px;height:20px;fill:currentColor;stroke:none}
-.auth-option.apple{background:#242424;color:white;border-color:#242424}
-.auth-consent{display:flex;align-items:flex-start;gap:9px;font-size:12px;line-height:1.55;margin-top:18px;color:#59534d}
-.auth-consent input{accent-color:#d9764e;margin:3px 0 0;flex:none}
-.auth-consent a,.auth-back{color:#a34d2c;text-decoration:underline}
-.auth-message{font-size:13px;color:#80502e;line-height:1.5;margin:12px 0 0}
-.auth-form{display:grid;gap:12px}
-.auth-form label{font-size:14px;display:grid;gap:5px}
-.auth-form input{border:1px solid #d8d1c8;padding:12px;border-radius:8px;font:inherit;width:100%;box-sizing:border-box}
-.auth-submit{border:0;background:#a94e2b;color:white;border-radius:8px;padding:12px;font:inherit;cursor:pointer}
-.auth-back{border:0;background:none;font:inherit;cursor:pointer;margin-bottom:14px;padding:0}
-.auth-dialog [hidden]{display:none!important}
-@media(max-width:480px){.auth-inner{padding:22px 18px}}
+.auth-dialog{position:fixed;inset:0;margin:auto;height:fit-content;width:min(420px,calc(100% - 28px));max-height:calc(100vh - 32px);max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;border:0;padding:0;border-radius:16px;background:#fff;color:#242424;box-shadow:0 16px 60px #20160735}
+.auth-dialog::backdrop{background:rgb(18 15 12 / 54%);backdrop-filter:blur(3px)}
+.auth-inner{padding:23px 26px 20px}
+.auth-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:22px}
+.auth-head h2{font-size:24px;outline:none}
+.auth-head h2 span{color:var(--accent)}
+.auth-close{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#f6f5f3;margin-right:-4px}
+.auth-close svg{width:19px;height:19px}
+.auth-options{display:grid;gap:13px}
+.auth-option{position:relative;display:flex;align-items:center;justify-content:center;padding:10px 38px;width:100%;min-height:45px;background:#fff;border:1px solid #e1dfdc;border-radius:5px;color:#242424;font-size:15px;line-height:1.4;text-align:center;transition:background .16s,border-color .16s}
+.auth-option svg{position:absolute;left:12px;width:21px;height:21px;fill:currentColor;stroke:none}
+.auth-option.apple{background:#222;color:white;border-color:#222}
+.auth-option.apple svg{width:24px;height:24px;left:10px}
+.auth-consent{display:flex;align-items:flex-start;gap:8px;line-height:1.6;font-size:12.5px;margin-top:20px;color:#5f5b57;cursor:pointer}
+.auth-consent input{flex:none;appearance:none;display:grid;place-items:center;margin:2px 0 0;width:16px;height:16px;border-radius:50%;border:1px solid #98938f;background:#fff;cursor:pointer}
+.auth-consent input:checked{background:#e96e34;border-color:#e96e34}
+.auth-consent input:checked:before{content:'';width:8px;height:4px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:translateY(-1px) rotate(-45deg)}
+.auth-consent input[aria-invalid]{border-color:#b8331c}
+.auth-consent a,.auth-register a,.auth-back{color:#a64724;font-weight:600}
+.auth-consent a{font-weight:500;text-underline-offset:2px}
+.auth-dialog :is(button,input,a):focus-visible{outline:2px solid #bf5d39;outline-offset:3px}
+.auth-message{font-size:13px;line-height:1.55;color:#883d1d;margin-top:12px;border-radius:6px;background:#fff4ea;padding:10px 12px}
+.auth-message:empty{display:none}
+.auth-register{margin-top:19px;padding-top:16px;border-top:1px solid #eeeae6;text-align:center;color:#5d5956;font-size:13px}
+.auth-register a{margin-left:3px}
+.auth-phone{display:grid;gap:12px}
+.auth-phone h3{margin:0;font-size:17px}
+.auth-phone p{font-size:14px;color:#5f5b57}
+.auth-phone label{display:block;font-weight:500}
+.auth-phone input{border:1px solid #d8d1c8;padding:12px;border-radius:7px;font-size:16px;width:100%;margin-top:6px;letter-spacing:.08em}
+.auth-phone input[readonly]{background:#f8f6f3;color:#625c53}
+.auth-submit{background:#aa4e2b;color:#fff;border-radius:7px;padding:13px;font-weight:600;width:100%;margin-top:16px}
+.auth-back{justify-self:start;font-size:14px}
+@media(hover:hover){.auth-dialog a:not(.auth-option):hover,.auth-back:hover{text-decoration:underline}.auth-close:hover,.auth-option:not(.apple):hover{color:#242424;background:#fff8f2;border-color:#d58764}.auth-option.apple:hover{background:#080808}}
+@media(prefers-reduced-motion:no-preference){.auth-dialog[open]{animation:authIn .24s ease-out}.auth-dialog[open]::backdrop{animation:fade .24s}.auth-phone:not([hidden]){animation:fade .2s}}
+@keyframes authIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+@media(max-width:480px){.auth-inner{padding:20px 18px}.auth-head h2{font-size:22px}.auth-option{font-size:14px}}
+@media(max-width:365px){.auth-option{font-size:13px;padding-inline:30px}.auth-option svg{left:8px}.auth-option.apple svg{left:6px}.auth-head h2{font-size:20px}}
+@media(forced-colors:active){.auth-consent input{appearance:auto}}
 </style>
 </head><body>
 <div class="top"><a href="https://pyloherb.com/hanh-trinh-pyloherb">Khám phá hành trình của <b><u>PyLoHerb</u></b></a><a href="https://pyloherb.com/dang-ky">ĐĂNG KÝ THÀNH VIÊN</a><a href="https://pyloherb.com/dang-nhap">TÀI KHOẢN</a></div>
@@ -490,43 +506,125 @@ document.addEventListener('error',e=>{let m=e.target.getAttribute?.('src')?.matc
  Apple:'<path d="M17.1 12.2c0-2 1.6-3 1.7-3.1-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.7.8-3.4.8-.7 0-1.7-.8-2.8-.7-1.5 0-2.9.9-3.7 2.2-1.6 2.7-.4 6.8 1.1 9 .8 1.1 1.6 2.3 2.8 2.2 1.1 0 1.6-.7 3.1-.7s1.9.7 3.1.7c1.2 0 2-1.1 2.7-2.2.9-1.3 1.3-2.5 1.3-2.6-.1 0-2.7-1-2.7-3.9zM14.8 5.9c.6-.8 1.1-1.9 1-3-1 .1-2.2.7-2.9 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.2-.6 2.9-1.4z"/>',
  Google:'<path fill="#4285F4" d="M21.6 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.4a4.7 4.7 0 0 1-2 3.1v2.6h3.3c1.9-1.8 2.9-4.3 2.9-7.5z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.7-2.4l-3.3-2.6c-.9.6-2.1 1-3.4 1-2.6 0-4.8-1.8-5.6-4.2H3v2.7A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 13.8a6 6 0 0 1 0-3.6V7.5H3a10 10 0 0 0 0 9l3.4-2.7z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.9 1.6l2.9-2.9A9.8 9.8 0 0 0 12 2a10 10 0 0 0-9 5.5l3.4 2.7C7.2 7.8 9.4 6 12 6z"/>',
  Facebook:'<path fill="#1877F2" d="M3 2h18a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1h-6v-8h2.7l.5-3H15V8.5c0-.9.4-1.5 1.7-1.5H19V4.3c-.5-.1-1.5-.3-2.8-.3C13.3 4 11 5.8 11 9v2H8v3h3v8H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z"/>',
- phone:'<path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 2v14h10V4H7zm4 15v1h2v-1z"/>',
- lock:'<path d="M7 10V7a5 5 0 0 1 10 0v3h2a2 2 0 0 1 2 2v8H3v-8a2 2 0 0 1 2-2h2zm2 0h6V7a3 3 0 0 0-6 0v3zm-4 2v6h14v-6H5zm6 2h2v3h-2z"/>'
+ phone:'<g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5.5" y="2" width="13" height="20" rx="1.6"/><circle cx="12" cy="18.5" r=".65"/></g>',
+ lock:'<g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="8" width="18" height="13" rx="1.6"/><path d="M7 8V7a5 5 0 1 1 10 0v1M12 13v3"/></g>'
  };
- dialog.innerHTML='<div class="auth-inner"><div class="auth-head"><h2 id="authTitle">Tài khoản PyLoHerb</h2><button class="auth-close" aria-label="Đóng" type="button">×</button></div><p class="auth-intro">Đăng nhập để tiếp tục mua sắm.</p><div class="auth-options"></div><div class="auth-fields" hidden></div><label class="auth-consent"><input type="checkbox" id="authAgree"><span>Tôi đã đọc và đồng ý với <a href="https://pyloherb.com/dieu-khoan-dich-vu" target="_blank" rel="noopener">Điều khoản dịch vụ</a> và <a href="https://pyloherb.com/chinh-sach-bao-mat" target="_blank" rel="noopener">Chính sách quyền riêng tư</a> của PyLoHerb.</span></label><p class="auth-message" role="status" aria-live="polite"></p></div>';
+ const accountURL='https://pyloherb.com/dang-nhap';
+ const methods=[['Apple','Apple'],['Google','Google'],['Facebook','Facebook'],['phone','số điện thoại'],['lock','mật khẩu']];
+ dialog.innerHTML=`
+  <div class="auth-inner">
+   <div class="auth-head">
+    <h2 id="authTitle" tabindex="-1" autofocus>Đăng nhập <span>PyLoHerb</span></h2>
+    <button class="auth-close" aria-label="Đóng" type="button">
+     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+   </div>
+   <div class="auth-options"></div>
+   <section class="auth-phone" hidden aria-label="Dùng thử đăng nhập bằng số điện thoại">
+    <button type="button" class="auth-back">← Quay lại</button>
+    <h3>Đăng nhập bằng số điện thoại</h3>
+    <p>Bản dùng thử sử dụng số mẫu và không gửi SMS.</p>
+    <label>Số điện thoại<input type="tel" value="090 000 0000" readonly></label>
+    <form class="auth-form" autocomplete="off">
+     <label>Nhập mã mẫu <strong>123456</strong>
+      <input inputmode="numeric" aria-label="Mã mẫu" placeholder="6 chữ số" pattern="[0-9]{6}" maxlength="6" required>
+     </label>
+     <button class="auth-submit" type="submit">Xác nhận mã mẫu</button>
+    </form>
+   </section>
+   <label class="auth-consent">
+    <input type="checkbox" id="authAgree">
+    <span>Tôi đã đọc và đồng ý với <a href="https://pyloherb.com/dieu-khoan-su-dung" target="_blank" rel="noopener">Điều khoản sử dụng</a> và <a href="https://pyloherb.com/chinh-sach-bao-mat" target="_blank" rel="noopener">Chính sách bảo mật</a> của PyLoHerb.</span>
+   </label>
+   <p class="auth-message" role="status" aria-live="polite"></p>
+   <p class="auth-register">Chưa có tài khoản? <a href="https://pyloherb.com/dang-ky">Đăng ký ngay</a></p>
+  </div>`;
  document.body.append(dialog);
- const options=dialog.querySelector('.auth-options'),fields=dialog.querySelector('.auth-fields'),msg=dialog.querySelector('.auth-message'),agree=dialog.querySelector('#authAgree');
- let mode='login';
- const entries=[['Apple','Tiếp tục với Apple'],['Google','Tiếp tục với Google'],['Facebook','Tiếp tục với Facebook'],['phone','Tiếp tục với số điện thoại'],['lock','Tiếp tục với mật khẩu']];
- function reset(){options.hidden=false;fields.hidden=true;fields.replaceChildren();msg.textContent='';dialog.querySelector('#authTitle').textContent=mode==='register'?'Đăng ký thành viên':'Tài khoản PyLoHerb';dialog.querySelector('.auth-intro').textContent='Đăng nhập để tiếp tục mua sắm.'}
- function allowed(){if(agree.checked)return true;msg.textContent='Vui lòng đồng ý điều khoản để tiếp tục.';agree.focus();return false}
- function form(kind){
-  options.hidden=true;fields.hidden=false;msg.textContent='';
-  dialog.querySelector('#authTitle').textContent=kind==='phone'?'Đăng nhập bằng số điện thoại':'Đăng nhập bằng mật khẩu';
-  dialog.querySelector('.auth-intro').textContent='Bản demo giao diện. Vui lòng không nhập thông tin thật.';
-  fields.innerHTML='<button type="button" class="auth-back">← Quay lại</button><form class="auth-form">'+(kind==='phone'?'<label>Số điện thoại<input type="tel" inputmode="tel" placeholder="Nhập số điện thoại" required pattern="[+0-9 ()-]{9,18}" autocomplete="off"></label>':'<label>Email hoặc số điện thoại<input required placeholder="Nhập email hoặc số điện thoại" autocomplete="off"></label><label>Mật khẩu<input type="password" required minlength="6" placeholder="Nhập mật khẩu demo" autocomplete="off"></label>')+'<button class="auth-submit" type="submit">'+(kind==='phone'?'Tiếp tục':'Đăng nhập')+'</button></form>';
-  fields.querySelector('.auth-back').onclick=reset;
-  fields.querySelector('form').onsubmit=e=>{e.preventDefault();msg.textContent='Đây là bản demo. Chức năng xác thực chưa được kết nối.';e.target.reset()};
-  fields.querySelector('input').focus();
+ const find=selector=>dialog.querySelector(selector);
+ const options=find('.auth-options'), phone=find('.auth-phone'), form=find('form'), code=form.querySelector('input');
+ const msg=find('.auth-message'), agree=find('#authAgree');
+ const clearMessage=()=>{msg.textContent='';agree.removeAttribute('aria-invalid')};
+ function allowed(){
+  clearMessage();
+  if(agree.checked)return true;
+  msg.textContent='Vui lòng đánh dấu đồng ý với điều khoản và chính sách để tiếp tục.';
+  agree.setAttribute('aria-invalid','true');
+  agree.focus();
+  return false;
  }
- for(const [key,label] of entries){
-  const button=document.createElement('button');button.type='button';button.className='auth-option'+(key==='Apple'?' apple':'');
-  button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[key]+'</svg>'+label;
-  button.onclick=()=>{if(!allowed())return;if(key==='phone'||key==='lock')form(key);else msg.textContent='Đăng nhập '+key+' chưa được kết nối trong bản demo.'};
-  options.append(button);
+ function showMethods(){
+  clearMessage();
+  phone.hidden=true;
+  options.hidden=false;
+  form.reset();
+  form.hidden=false;
  }
- dialog.querySelector('.auth-close').onclick=()=>dialog.close();
- dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});
- document.addEventListener('click',e=>{
-  const a=e.target.closest('a');if(!a)return;
-  const href=a.getAttribute('href');
-  if(!['https://pyloherb.com/dang-nhap','https://pyloherb.com/dang-ky'].includes(href))return;
-  e.preventDefault();mode=href.endsWith('dang-ky')?'register':'login';reset();agree.checked=false;
-  if(mode==='register'){dialog.querySelector('.auth-intro').textContent='Chọn phương thức để trải nghiệm đăng nhập thành viên.'}
-  if(!dialog.open)dialog.showModal();
+ function showLogin(){
+  if(dialog.open)return;
+  document.getElementById('drawer')?.close();
+  showMethods();
+  agree.checked=false;
+  dialog.showModal();
+  dialog.scrollTop=0;
+ }
+ for(const [key,name] of methods){
+  const method=document.createElement(key==='lock'?'a':'button');
+  if(key==='lock')method.href=accountURL;
+  else method.type='button';
+  method.className='auth-option'+(key==='Apple'?' apple':'');
+  method.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+icons[key]+'</svg>Tiếp tục với '+name;
+  method.onclick=e=>{
+   if(!allowed()){e.preventDefault();return}
+   if(key==='lock')return;
+   if(key==='phone'){
+    options.hidden=true;
+    phone.hidden=false;
+    code.focus();
+    return;
+   }
+   msg.textContent='Đăng nhập bằng '+name+' chưa được kết nối. Bạn có thể chọn “Tiếp tục với mật khẩu” để đăng nhập tại PyLoHerb.';
+  };
+  options.append(method);
+ }
+ agree.onchange=clearMessage;
+ code.oninput=clearMessage;
+ form.onsubmit=e=>{
+  e.preventDefault();
+  if(!allowed())return;
+  if(code.value!=='123456'){
+   msg.textContent='Mã chưa đúng. Hãy nhập mã mẫu 123456.';
+   code.select();
+   return;
+  }
+  form.reset();
+  form.hidden=true;
+  msg.textContent='Mã mẫu chính xác. Bạn đã hoàn tất phần dùng thử. Để đăng nhập thật, hãy quay lại và chọn mật khẩu.';
+  find('.auth-back').focus();
+ };
+ find('.auth-back').onclick=()=>{showMethods();options.children[3].focus()};
+ find('.auth-close').onclick=()=>dialog.close();
+ dialog.addEventListener('click',e=>{
+  if(e.target!==dialog)return;
+  const r=dialog.getBoundingClientRect();
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
  });
+ dialog.addEventListener('close',()=>{
+  form.reset();
+  if(location.hash==='#dang-nhap')history.replaceState(history.state,'',location.pathname+location.search);
+ });
+ document.addEventListener('click',e=>{
+  const a=e.target.closest('a');
+  if(!a||a.href!==accountURL||dialog.contains(a)||e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();
+  showLogin();
+ });
+ function followHash(){
+  if(location.hash==='#dang-nhap')showLogin();
+  else if(dialog.open)dialog.close();
+ }
+ window.addEventListener('hashchange',followHash);
+ followHash();
 })();
-
 </script>
 </body></html>
 
