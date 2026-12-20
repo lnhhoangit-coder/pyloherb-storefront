@@ -124,7 +124,7 @@ body:has(dialog[open]){overflow:hidden}dialog{border:0;padding:0 26px 30px;width
 
 @media(min-width:1151px){header .seal{margin-left:auto;margin-right:-8px}header .seal+#search{margin-left:0}}
 </style><style>/* PyLoHerb account */
-.auth-dialog{border:0;padding:0;border-radius:18px;width:min(440px,calc(100% - 28px));max-height:90dvh;overflow:auto;background:#fff;color:#252522;box-shadow:0 20px 70px #0004;font-family:inherit}
+.auth-dialog{position:fixed;inset:0;margin:auto;height:fit-content;border:0;padding:0;border-radius:18px;width:min(440px,calc(100% - 28px));max-height:90dvh;overflow:auto;background:#fff;color:#252522;box-shadow:0 20px 70px #0004;font-family:inherit}
 .auth-dialog::backdrop{background:#17130e88;backdrop-filter:blur(3px)}
 .auth-inner{padding:28px 26px 24px}
 .auth-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
